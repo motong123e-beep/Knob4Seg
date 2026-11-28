@@ -1,0 +1,10 @@
+torch>=2.4
+torchvision
+transformers>=4.57
+peft>=0.17
+accelerate>=1.10
+deepspeed
+numpy
+Pillow
+PyYAML
+tqdm

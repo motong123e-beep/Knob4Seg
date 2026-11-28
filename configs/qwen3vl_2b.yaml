@@ -1,0 +1,42 @@
+# Knob4Seg · Qwen3-VL-2B configuration (LaSeRS training, as in the manuscript)
+model:
+  backbone: Qwen/Qwen3-VL-2B-Instruct
+  precision: bf16
+  attn_implementation: sdpa
+  freeze_vision_blocks: true
+
+lora:
+  rank: 128
+  alpha: 256
+  dropout: 0.05
+  targets:
+    llm: [self_attn.q_proj, self_attn.k_proj, self_attn.v_proj, self_attn.o_proj,
+          mlp.gate_proj, mlp.up_proj, mlp.down_proj]
+    vision: [attn.qkv, attn.proj, mlp.linear_fc1, mlp.linear_fc2]
+
+renderer:
+  # fine branch runs only on boundary tokens (p_bnd > tau)
+  tau: 0.5
+  coverage_grid: 2        # sub-cells per token for the coverage field
+  fine_grid: 8            # sub-cells per token for the residual fine head
+
+optim:
+  lr: 1.0e-4
+  weight_decay: 0.0
+  scheduler: cosine
+  warmup_steps: 100
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+
+train:
+  batch_size: 8
+  grad_accum: 5
+  epochs: 5               # LaSeRS; RRSIS-D / EarthReason use 1200 steps
+  max_length: 768
+  num_workers: 4
+  seed: 42
+
+eval:
+  split: all              # all == nine LaSeRS test subsets
+  metrics: [gIoU, cIoU]
+  protocol: ordered       # official multi-target matching protocol

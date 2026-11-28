@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+runs/
+outputs/
+results/
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.png
+*.jpg
+!docs/**/*.png
+.DS_Store
+.idea/
+.vscode/
