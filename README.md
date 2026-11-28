@@ -2,7 +2,7 @@
 
 **Coarse–Fine Dual-Branch Visual Token Unmixing for Remote Sensing Reasoning Segmentation**
 
-> Manuscript under review at *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)*, 2026.
+> Manuscript under review, 2026.
 > **Code release preview.** The core implementation (confidence boundary renderer, token-level coverage field, fine-branch losses) is withheld until the paper is accepted. See [NOTICE.md](NOTICE.md).
 
 ---
@@ -107,7 +107,6 @@ python eval.py --config configs/qwen3vl_2b.yaml --ckpt runs/knob4seg_qwen3vl_2b/
 @article{ouyang2026knob4seg,
   title   = {Coarse--Fine Dual-Branch Visual Token Unmixing for Remote Sensing Reasoning Segmentation},
   author  = {Ouyang, Zhiyu and others},
-  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
   year    = {2026},
   note    = {Under review}
 }
