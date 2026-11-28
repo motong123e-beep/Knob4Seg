@@ -9,7 +9,7 @@ results/
 *.npy
 *.png
 *.jpg
-!docs/**/*.png
+!docs/figures/*.png
 .DS_Store
 .idea/
 .vscode/

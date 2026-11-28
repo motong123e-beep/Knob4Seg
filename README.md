@@ -30,6 +30,12 @@ Knob4Seg splits mask rendering into two branches:
 - **Fine branch** works only on tokens that the model considers boundary tokens. Inside such a token, a sub-cell coverage field represents structure, from which a graded boundary confidence is derived. A confidence boundary renderer (CBR) then refines the token with an anchor plus a residual fine head.
 - The two branches are blended by boundary confidence. At inference, a single threshold τ controls how many tokens enter the fine branch — no retraining or parameter change is required.
 
+<p align="center">
+  <img src="docs/figures/method_overview.png" width="880" alt="Knob4Seg overview">
+</p>
+
+*Overview of Knob4Seg. The coarse branch produces the preliminary mask; CBR refines only boundary tokens; the two are combined by boundary confidence.*
+
 ## 3. Results (reported in the manuscript)
 
 gIoU / cIoU, best score per benchmark:
@@ -41,6 +47,20 @@ gIoU / cIoU, best score per benchmark:
 | EarthReason | implicit reasoning segmentation | **75.6 / 71.2** |
 
 On LaSeRS the 2B model exceeds SELF1E-8B and FIRM-4B on the macro average; on RRSIS-D and EarthReason it is on par with 4B-scale methods. Full baseline tables and ablation results are in the manuscript.
+
+### Qualitative comparison
+
+Single-target samples (left to right: input, ground truth, SegEarth-R2-3B, SELF1E-8B, w/o CBR, Knob4Seg-2B):
+
+<p align="center">
+  <img src="docs/figures/qualitative_single.png" width="880" alt="Qualitative comparison, single target">
+</p>
+
+Multi-target samples (same columns; the last column is our 2B model):
+
+<p align="center">
+  <img src="docs/figures/qualitative_multi.png" width="880" alt="Qualitative comparison, multiple targets">
+</p>
 
 ## 4. Repository layout
 
