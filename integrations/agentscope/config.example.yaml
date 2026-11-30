@@ -1,0 +1,35 @@
+# AgentScope 1.0 adapter config (example)
+models:
+  planner:
+    provider: openai-compatible
+    base_url: http://localhost:8000/v1
+    model: Qwen3-VL-8B-Instruct
+  segment:
+    base_url: http://localhost:8100
+    tau: 0.5
+
+tools:
+  - name: image_metadata
+    module: rs_tools
+    function: image_metadata
+    args: {catalog: data/catalog.json}
+  - name: vqa
+    module: rs_tools
+    function: vqa
+  - name: detect
+    module: rs_tools
+    function: detect
+  - name: segment
+    module: rs_tools
+    function: segment
+  - name: gis_area
+    module: rs_tools
+    function: gis_area
+  - name: gis_buffer
+    module: rs_tools
+    function: gis_buffer
+
+agent:
+  pattern: react
+  max_steps: 12
+  timeout_s: 180
