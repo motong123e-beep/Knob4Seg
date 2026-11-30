@@ -69,7 +69,7 @@ segmenter. The agent-side design, tool contract and the framework comparison
 (Earth-Agent, AgentScope 1.0, Youtu-Agent, JoyAgent, Cognitive Kernel-Pro) are in
 [docs/agent_stack.md](docs/agent_stack.md). The backup fork is at
 [github.com/motong123e-beep/agentscope](https://github.com/motong123e-beep/agentscope)
-().
+(`examples/remote_sensing/`).
 
 ## 5. Repository layout
 
