@@ -73,7 +73,8 @@ failure, and a good mask with a wrong tool call is also a failure.
 
 ## 5. Fork plan
 
-1. Fork `agentscope-ai/agentscope` to `github.com/motong123e-beep/agentscope`.
+1. Fork `agentscope-ai/agentscope` to `github.com/motong123e-beep/agentscope`
+   (done; the adapter lives in `examples/remote_sensing/` there).
 2. Copy `integrations/agentscope/` into `examples/remote_sensing/` as the tool
    layer (metadata, VQA, detection, segment, GIS), and point the config at
    Qwen3-VL-8B and Knob4Seg.
