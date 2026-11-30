@@ -62,7 +62,14 @@ Multi-target samples (same columns; the last column is our 2B model):
   <img src="docs/figures/qualitative_multi.png" width="880" alt="Qualitative comparison, multiple targets">
 </p>
 
-## 4. Repository layout
+## 4. Using Knob4Seg inside a remote-sensing agent
+
+Knob4Seg is designed to be called as a tool by a planner, not only as a standalone
+segmenter. The agent-side design, tool contract and the framework comparison
+(Earth-Agent, AgentScope 1.0, Youtu-Agent, JoyAgent, Cognitive Kernel-Pro) are in
+[docs/agent_stack.md](docs/agent_stack.md).
+
+## 5. Repository layout
 
 ```text
 .
@@ -81,11 +88,11 @@ Multi-target samples (same columns; the last column is our 2B model):
 └── requirements.txt
 ```
 
-## 5. Data
+## 6. Data
 
 Training and evaluation use three public benchmarks: **LaSeRS**, **RRSIS-D** and **EarthReason**. This repository does not redistribute images or annotations. See [data/README.md](data/README.md) for the manifest fields and split statistics.
 
-## 6. Quick start
+## 7. Quick start
 
 ```bash
 pip install -r requirements.txt
@@ -101,7 +108,7 @@ python eval.py --config configs/qwen3vl_2b.yaml --ckpt runs/knob4seg_qwen3vl_2b/
 
 `train.py --dry-run` validates the manifest, prints the resolved configuration and exits without constructing the model. This is the mode that works today.
 
-## 7. Citation
+## 8. Citation
 
 ```bibtex
 @article{ouyang2026knob4seg,
@@ -112,11 +119,11 @@ python eval.py --config configs/qwen3vl_2b.yaml --ckpt runs/knob4seg_qwen3vl_2b/
 }
 ```
 
-## 8. Contact
+## 9. Contact
 
 Zhiyu Ouyang — Aerospace Information Research Institute, Chinese Academy of Sciences
 Email: motong123e@gmail.com
 
-## 9. License
+## 10. License
 
 No license is granted at this time. The repository is provided for review and citation purposes only; redistribution or commercial use of the withheld components is not permitted. A permissive license will be added together with the full code release upon acceptance.
