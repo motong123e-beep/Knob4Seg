@@ -32,7 +32,8 @@ Design rules:
 
 | Framework | What it is | Fit for this project |
 |---|---|---|
-| **Earth-Agent** (ICLR 2026) | RS-specific, MCP-based tool server, 104 tools in five kits, Earth-Bench | **Primary baseline**: perception/analysis/statistics kits map directly to our tools |
+| **Earth-Agent** (ICLR 2026) | RS-specific, MCP-based tool server, 104 tools in five kits, Earth-Bench | **RS baseline**: perception/analysis/statistics kits map directly to our tools |
+| **DeepSeek Harness** (DSH, 2026-08, MIT) | Runtime/harness: "everything is a plugin" (model adapters, tools, sandbox, agent loop, UI); MCP client; Cordis plugin system | **Project runtime**: plugin hot-swap for Qwen3-VL-8B and Knob4Seg; dev preview, pin a version |
 | **AgentScope 1.0** (Alibaba, Apache-2.0) | General multi-agent framework: ReAct, async, MCP (stdio/SSE/HTTP), memory, evaluation, tracing, sandbox, Studio | **Primary backup**: best engineering base for multi-model routing + evaluation |
 | **Youtu-Agent** (Tencent) | YAML-configured agent framework on openai-agents; environment/tools/agent layers, MCP, context manager, agent generation, RL recipes | Lightweight alternative when we want config-only changes and open-weight models |
 | **JoyAgent-JDGenie** (JD) | Production multi-agent engine: Plan-Execute + ReAct, report/PPT/code agents, memory, MCP | Report-generation reference; heavier stack |
@@ -41,12 +42,17 @@ Design rules:
 | **Tongyi DeepResearch** (Alibaba-NLP) | Web deep-research agent | Report/reference only |
 | **Agent TARS** (ByteDance) | GUI / computer-use agent for browser and desktop | Not a fit for backend tool orchestration |
 
-**Decision.** Keep **Earth-Agent** as the project baseline because its toolkit
-already covers perception, analysis and statistics, and its MCP interface lets us
-wrap Qwen3-VL-8B and Knob4Seg as tools without touching the agent loop. Fork
-**AgentScope 1.0** as a general-purpose backup: if Earth-Agent's closed toolset
-becomes a constraint, AgentScope gives us multi-agent orchestration, MCP,
-evaluation and tracing in one codebase under Apache-2.0.
+**Decision.** Keep **Earth-Agent** as the remote-sensing baseline because its
+toolkit already covers perception, analysis and statistics, and its MCP interface
+lets us wrap Qwen3-VL-8B and Knob4Seg as tools without touching the agent loop.
+The project runtime is **DeepSeek Harness (DSH)**: every component, including the
+agent loop, is a replaceable plugin, so swapping Qwen or Knob4Seg does not touch
+the orchestration code; MCP keeps the tool layer portable. **AgentScope 1.0**
+remains the general-purpose backup for multi-agent orchestration, evaluation and
+tracing under Apache-2.0.
+
+DSH is a 2026 developer preview: pin a version, keep the adapter behind the tool
+contract above, and do not depend on plugin-internal APIs.
 
 ## 3. Tool contract (planned)
 

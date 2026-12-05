@@ -66,7 +66,8 @@ Multi-target samples (same columns; the last column is our 2B model):
 
 Knob4Seg is designed to be called as a tool by a planner, not only as a standalone
 segmenter. The agent-side design, tool contract and the framework comparison
-(Earth-Agent, AgentScope 1.0, Youtu-Agent, JoyAgent, Cognitive Kernel-Pro) are in
+(Earth-Agent, DeepSeek Harness, AgentScope 1.0, Youtu-Agent, JoyAgent,
+Cognitive Kernel-Pro) are in
 [docs/agent_stack.md](docs/agent_stack.md). The backup fork is at
 [github.com/motong123e-beep/agentscope](https://github.com/motong123e-beep/agentscope)
 (`examples/remote_sensing/`).
